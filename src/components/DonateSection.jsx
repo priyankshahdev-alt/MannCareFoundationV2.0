@@ -27,7 +27,7 @@ const BANK_OPTIONS = [
     details: [
       "Name: Mann Care Foundation",
       "Bank: Axis Bank",
-      "Branch: Borivali (West)",
+      "Branch: Borivali (West) Chandavarkar Road",
       "A/C No.: 926010022056289",
       "IFSC: UTIB0000018",
     ],
