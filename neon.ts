@@ -4,12 +4,11 @@ export default defineConfig({
   // Declare your Neon services here
   preview: {
     realtime: {
-      allowedOrigins: [
-        "http://localhost:5173",
-        "http://localhost:4173",
-        "https://manncarefoundation.org",
-        "https://www.manncarefoundation.org",
-      ],
+      // Vercel preview deployments use a fresh *.vercel.app origin on every
+      // commit, so browsers from any origin are allowed to subscribe. The
+      // only browser-accessible query is the sealed, read-only, public content
+      // query; all writes still require the admin session on our own API.
+      allowedOrigins: ["*"],
     },
   },
   auth: false,

@@ -49,14 +49,7 @@ npm run dev                 # API on :8787 + Vite on http://localhost:5173
 
 ### Realtime configuration
 
-`neon.ts` declares Realtime and its allowed browser origins:
-
-- `http://localhost:5173`
-- `http://localhost:4173`
-- `https://manncarefoundation.org`
-- `https://www.manncarefoundation.org`
-
-After changing origins, run `neon deploy --yes`. The public live query is a single read-only `SELECT section_key, content FROM site_sections` (no `ORDER BY`, so Realtime can send incremental changes). It is sealed on the server; the browser only gets a short-lived sealed capability. `useLiveQuery` renews it automatically through `POST /api/realtime/content-query`.
+`neon.ts` declares Realtime and allows all browser origins (`allowedOrigins: ["*"]`) because Vercel preview deployments receive a new `*.vercel.app` origin for every commit. This only affects which browsers may subscribe: the only browser-accessible query is the sealed, read-only public content query, while every write still requires the admin session on our own `/api`. After changing this policy, run `neon deploy --yes`. The public live query is a single read-only `SELECT section_key, content FROM site_sections` (no `ORDER BY`, so Realtime can send incremental changes). It is sealed on the server; the browser only gets a short-lived sealed capability. `useLiveQuery` renews it automatically through `POST /api/realtime/content-query`.
 
 ## Admin panel (`/admin`)
 
@@ -90,8 +83,17 @@ The production server is a normal Node process (`NODE_ENV=production npm start`,
 
 > **Important:** the existing GitHub workflow (`.github/workflows/deploy-mann.yml`) only rsyncs static `dist/` to EC2. That is not enough now because `/api`, `/admin` and `/preview` need the Node server. Update the EC2 service + Nginx + workflow before pushing this version to production.
 
+### Vercel
+
+`vercel.json` + `api/index.js` make the same project work as a full-stack Vercel deployment:
+
+- `api/index.js` runs the same Hono app as a Node Serverless Function.
+- Rewrites send `/api/*` to that function and every other path (including `/admin`, `/preview` and project pages) to `/index.html`, so direct SPA URLs no longer return Vercel's 404.
+
+Before the deployment can load data, add the server-side environment variables from `.env.example` in **Vercel → Project → Settings → Environment Variables** (at least `DATABASE_URL`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, the three `CLOUDINARY_*` values, `SESSION_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`). Do **not** prefix them with `VITE_`.
+
 ## Security notes
 
 - Realtime tables must have a primary key and no RLS; `site_sections` reads are public by design, and all writes go through authenticated API routes.
-- Uploads accept JPG / PNG / WebP / GIF / AVIF only, up to 12 MB, and are validated with `sharp` before reaching Cloudinary.
+- Uploads accept JPG / PNG / WebP / GIF / AVIF only, up to 4 MB (kept under Vercel's 4.5 MB request-body limit), and are validated with `sharp` before reaching Cloudinary.
 - Sealed Realtime capabilities and secrets are never logged. `REALTIME_DEBUG=true` can be set locally for full database errors, never in production.

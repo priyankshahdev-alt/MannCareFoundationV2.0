@@ -10,7 +10,9 @@ import { login, logout, requireAdmin, setSessionCookie } from "./auth.js";
 import { SECTIONS, SECTION_MAP, countImages, getSection } from "../src/shared/sections.js";
 import { errorMessage, validateSectionContent } from "../src/shared/validate.js";
 
-const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
+// 4 MB keeps uploads under Vercel's 4.5 MB serverless request-body limit, so the
+// same limit works on Vercel, the Node server and local development.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const ALLOWED_FORMATS = new Set(["jpeg", "png", "webp", "gif", "avif"]);
 
 const app = new Hono();
@@ -292,7 +294,7 @@ app.post("/api/admin/uploads", async (c) => {
   }
   if (!file.size) return c.json({ error: "The selected file is empty." }, 400);
   if (file.size > MAX_UPLOAD_BYTES) {
-    return c.json({ error: "Image is too large. Use a file under 12 MB." }, 413);
+    return c.json({ error: "Image is too large. Use a file under 4 MB." }, 413);
   }
   const mime = String(file.type || "").toLowerCase();
   if (mime && !mime.startsWith("image/")) {

@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import CloudImage from "../components/CloudImage";
 import { adminApi } from "./api";
 
-const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
 const ACCEPT = ALLOWED_TYPES.join(",");
 
@@ -18,7 +18,7 @@ function validateFile(file) {
     return "Use a JPG, PNG, WebP, GIF or AVIF image.";
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return "Image is too large. Use a file under 12 MB.";
+    return "Image is too large. Use a file under 4 MB.";
   }
   if (!file.size) return "That file is empty.";
   return "";
@@ -155,7 +155,7 @@ export function ImageField({ field, value, onChange, onUploadingChange }) {
                 <i className="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>
               </span>
               <span className="text-[13px] font-semibold text-admin-ink">Click or drop an image here</span>
-              <span className="text-[11px] text-admin-muted">JPG, PNG, WebP, GIF or AVIF · up to 12 MB</span>
+              <span className="text-[11px] text-admin-muted">JPG, PNG, WebP, GIF or AVIF · up to 4 MB</span>
             </>
           )}
         </button>
