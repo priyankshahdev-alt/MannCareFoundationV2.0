@@ -1,11 +1,12 @@
 import PageHero from "../../components/PageHero";
 import DonateSection from "../../components/DonateSection";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 export default function DonateOnline() {
+  const hero = useSection("getInvolved.donateOnline");
   return (
     <>
-      <PageHero desktop={img("/projects/eee.jpeg")} mobile={img("/get-involved/mobile-slide3.jpeg")} alt="Donate Online" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Donate Online" className="md:h-[85vh]" sectionKey="getInvolved.donateOnline" />
       <DonateSection />
     </>
   );

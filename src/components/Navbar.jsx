@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { img } from "../utils/images";
+import CloudImage from "./CloudImage";
+import { useSection } from "../content/ContentProvider";
 
 // ============ COMMON NAVBAR (har page pe yahi use hota hai) ============
 
@@ -45,11 +46,14 @@ const menu = [
 ];
 
 function Logo({ light = false }) {
+  const brand = useSection("global.brand");
   return (
     <Link to="/" className="flex items-center gap-3 shrink-0">
-      <img
-        src={img("/logo.png")}
+      <CloudImage
+        asset={brand?.logo}
         alt="MANN CARE FOUNDATION Logo"
+        sizes="120px"
+        loading="eager"
         className="h-11 w-auto object-contain shadow-pink-sm"
       />
       <span className="leading-tight whitespace-nowrap">

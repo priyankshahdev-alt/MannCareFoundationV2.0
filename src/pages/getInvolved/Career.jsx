@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PageHero from "../../components/PageHero";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const points = [
   { icon: "🌸", title: "Purpose Driven Work", desc: "Make a real difference through projects that transform lives." },
@@ -10,13 +10,14 @@ const points = [
 ];
 
 export default function Career() {
+  const hero = useSection("getInvolved.career");
   const [submitted, setSubmitted] = useState(false);
   const inputCls =
     "w-full rounded-xl border border-border-pink bg-pink-pale/50 px-4 py-3 text-ink placeholder:text-ink-soft focus:outline-none focus:border-pink-brand focus:ring-2 focus:ring-pink-light transition";
 
   return (
     <>
-      <PageHero desktop={img("/get-involved/hero4.jpeg")} mobile={img("/get-involved/mobile-slide4.jpeg")} alt="Careers" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Careers" className="md:h-[85vh]" sectionKey="getInvolved.career" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[850px] mx-auto">

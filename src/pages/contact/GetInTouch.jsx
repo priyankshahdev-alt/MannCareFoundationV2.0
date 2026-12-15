@@ -1,7 +1,7 @@
 import PageHero from "../../components/PageHero";
 import Reveal from "../../components/Reveal";
 import { ContactForm } from "../Home";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const cards = [
   {
@@ -47,9 +47,10 @@ const banks = [
 ];
 
 export default function GetInTouch() {
+  const hero = useSection("contact.getInTouch");
   return (
     <>
-      <PageHero desktop={img("/contact/hero1.jpeg")} mobile={img("/contact/mobile-slide1.jpeg")} alt="Get In Touch" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Get In Touch" className="md:h-[85vh]" sectionKey="contact.getInTouch" />
 
       {/* Contact cards */}
       <section className="py-10 md:py-16 px-4 sm:px-5">

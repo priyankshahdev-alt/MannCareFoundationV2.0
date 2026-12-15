@@ -4,29 +4,15 @@
 // Route: /projects/:slug  (e.g. /projects/poshan)
 // =====================================================
 
-import { img } from "../utils/images";
-
 export const projects = [
   {
     slug: "poshan",
     name: "Project Poshan",
     badge: "Nutrition Support Initiative",
-    subtitle: "Nourishing Lives, Restoring Hope & Building Healthier Communities",
-    heroImg: img("/projects/zz.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide1.jpeg"),
-    card: {
+    subtitle: "Nourishing Lives, Restoring Hope & Building Healthier Communities",    card: {
       title: "Everyone Deserves Nutritious Food",
       text: "Project Poshan is a flagship humanitarian initiative of MANN Foundation dedicated to addressing hunger, malnutrition, and food insecurity among vulnerable individuals and families. Through ration support, nutritious meals, healthy snacks, and refreshment assistance, we ensure that nourishment reaches those who need it most.",
-    },
-    gallery: [
-      img("/projects/pop1.jpg"),
-      img("/projects/poshan2.jpg"),
-      img("/projects/poshan3.JPG"),
-      img("/projects/poshan4.jpg"),
-      img("/projects/poshan5.jpg"),
-      img("/projects/poshan6.jpg"),
-    ],
-    aboutHeading: "Fighting Hunger With Compassion",
+    },    aboutHeading: "Fighting Hunger With Compassion",
     mission:
       "Access to nutritious food is not a privilege—it is a fundamental human necessity. Project Poshan works to ensure that every individual receives the nourishment required to live with dignity, health, and hope.",
     whyItMatters:
@@ -65,22 +51,10 @@ export const projects = [
     slug: "gyaan",
     name: "Project Gyaan",
     badge: "Education Support Initiative",
-    subtitle: "Empowering Children Through Education, Technology & Opportunity",
-    heroImg: img("/projects/uuu.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide2.jpeg"),
-    card: {
+    subtitle: "Empowering Children Through Education, Technology & Opportunity",    card: {
       title: "Every Child Deserves The Right To Learn",
       text: "Project Gyaan is a transformative education initiative focused on ensuring inclusive, continuous, and quality education for children from marginalized and underserved communities. Through academic support, digital learning, educational resources, and skill development opportunities, the project empowers children to build brighter futures and achieve their full potential.",
-    },
-    gallery: [
-      img("/projects/gyaan1.JPG"),
-      img("/projects/gyaan2.JPG"),
-      img("/projects/gyaan3.jpeg"),
-      img("/projects/gyaan4.jpeg"),
-      img("/projects/gyaan5.jpg"),
-      img("/projects/gyaan6.jpg"),
-    ],
-    aboutHeading: "Transforming Lives Through Education",
+    },    aboutHeading: "Transforming Lives Through Education",
     mission:
       "Project Gyaan aims to ensure that every child, regardless of economic background, has access to quality education, learning resources, digital opportunities, and the support needed to succeed academically and personally.",
     whyItMatters:
@@ -119,22 +93,10 @@ export const projects = [
     slug: "sakhi",
     name: "Project Sakhi",
     badge: "Women Empowerment Initiative",
-    subtitle: "Empowering Women Through Confidence, Skills, Health & Independence",
-    heroImg: img("/projects/iii.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide3.jpeg"),
-    card: {
+    subtitle: "Empowering Women Through Confidence, Skills, Health & Independence",    card: {
       title: "Strong Women Build Strong Communities",
       text: "Project Sakhi is a holistic women empowerment initiative dedicated to strengthening confidence, self-reliance, health awareness, and economic independence among women from marginalized communities. Through skills, knowledge, and support, the project enables women to become active contributors and leaders in society.",
-    },
-    gallery: [
-      img("/projects/sakhi1.JPG"),
-      img("/projects/sakhi2.JPG"),
-      img("/projects/sakhi3.1.jpg"),
-      img("/projects/sakhi4.jpg"),
-      img("/projects/sakhi5.jpg"),
-      img("/sakhi6.jpg"),
-    ],
-    aboutHeading: "Empowering Women Beyond Limitations",
+    },    aboutHeading: "Empowering Women Beyond Limitations",
     mission:
       "Project Sakhi works to empower women economically, socially, physically, and emotionally by providing opportunities, awareness, resources, and support systems that enable them to live with dignity and confidence.",
     whyItMatters:
@@ -173,22 +135,10 @@ export const projects = [
     slug: "swasth",
     name: "Project Swasth",
     badge: "Health & Hygiene Initiative",
-    subtitle: "Promoting Health, Hygiene, Awareness & Dignity For Every Individual",
-    heroImg: img("/projects/ppp.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide4.jpeg"),
-    card: {
+    subtitle: "Promoting Health, Hygiene, Awareness & Dignity For Every Individual",    card: {
       title: "Healthy Communities Begin With Awareness",
       text: "Project Swasth is a comprehensive health and hygiene initiative focused on preventive healthcare, hygiene awareness, and access to essential health support. Through education, medical assistance, hygiene resources, and community outreach, the initiative empowers individuals to lead healthier, safer, and more dignified lives.",
-    },
-    gallery: [
-      img("/projects/swasth1.jpg"),
-      img("/projects/swasth2.jpg"),
-      img("/projects/swasth3.jpg"),
-      img("/projects/swasth4.jpg"),
-      img("/projects/swasth5.jpg"),
-      img("/projects/swasth6.jpg"),
-    ],
-    aboutHeading: "Building Healthier Communities Through Prevention",
+    },    aboutHeading: "Building Healthier Communities Through Prevention",
     mission:
       "Project Swasth aims to improve community health by promoting hygiene, preventive healthcare, health education, and access to essential medical support for vulnerable individuals and families.",
     whyItMatters:
@@ -227,21 +177,11 @@ export const projects = [
     slug: "pashu",
     name: "Project Pashu",
     badge: "Every Life Matters",
-    subtitle: "Caring For Animals Through Compassion, Protection & Humane Action",
-    heroImg: img("/projects/hero5.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide5.jpeg"),
-    card: {
+    galleryCols: 2,
+    subtitle: "Caring For Animals Through Compassion, Protection & Humane Action",    card: {
       title: "Every Living Being Deserves Care & Dignity",
       text: "Project Pashu is a compassionate animal welfare initiative dedicated to the care, protection, and well-being of animals in need. Through feeding drives, medical assistance, rescue support, and community awareness, the initiative works to ensure that vulnerable animals receive the care, safety, and compassion they deserve.",
-    },
-    gallery: [
-      img("/projects/pashu1.jpg"),
-      img("/media/e3e.jpg"),
-      img("/media/pashu3.0.jpg"),
-      img("/media/pashu4.jpg"),
-    ],
-    galleryCols: 2,
-    aboutHeading: "Protecting & Caring For Our Voiceless Companions",
+    },    aboutHeading: "Protecting & Caring For Our Voiceless Companions",
     mission:
       "Project Pashu is committed to improving the lives of animals through care, protection, feeding support, medical assistance, and awareness initiatives that promote kindness and responsible coexistence.",
     whyItMatters:
@@ -280,10 +220,7 @@ export const projects = [
     slug: "paryavaran",
     name: "Project Paryavaran",
     badge: "Save Nature Today",
-    subtitle: "Protecting Nature, Preserving Resources & Building A Sustainable Future",
-    heroImg: img("/projects/hero6.jpeg"),
-    heroImgMobile: img("/projects/mobile-slide6.jpeg"),
-    card: {
+    subtitle: "Protecting Nature, Preserving Resources & Building A Sustainable Future",    card: {
       title: "Nature Is The Foundation Of Life",
       text: "Project Paryavaran is an environmental conservation and sustainability initiative dedicated to protecting, preserving, and restoring our natural ecosystem. Through tree plantation, environmental awareness, waste management, and water conservation efforts, the initiative inspires communities to embrace sustainable living and safeguard the planet for future generations.",
     },
@@ -362,42 +299,4 @@ export const homeProjects = [
     desc: "Promoting environmental protection through tree plantation, cleanliness drives, and awareness programs to build a greener and healthier future for all.",
     points: ["Tree Plantation Drives", "Cleanliness & Waste Management Campaigns", "Plastic-Free Awareness Programs", "Environmental Education for Students"],
   },
-];
-
-// Gallery (Media page) data
-export const gallerySections = [
-  {
-    tag: "🥛 Cool & Healthy Hydration",
-    title: "Buttermilk Distribution",
-    desc: "Refreshing buttermilk distributed to beat the heat — keeping communities cool, hydrated & healthy.",
-    images: [img("/media/b1.JPG"), img("/media/b2.JPG"), img("/media/b3.JPG"), img("/media/b4.JPG"), img("/media/b5.JPG"), img("/media/b6.JPG")],
-  },
-  {
-    tag: "🍉 Beat the Heat Initiative",
-    title: "Watermelon Distribution",
-    desc: "Cool relief in the summer heat — juicy watermelons shared to keep our community hydrated & happy.",
-    images: [img("/media/w1.jpg"), img("/media/w2.jpg"), img("/media/w3.jpg"), img("/media/w4.jpg"), img("/media/w5.jpg"), img("/projects/imd.png")],
-  },
-  {
-    tag: "🍒 Summer Refreshment Drive",
-    title: "Litchi Distribution",
-    desc: "Spreading sweetness & nutrition — fresh Litchis distributed with love to children and families in need.",
-    images: [img("/media/l1.jpg"), img("/media/l2.jpg"), img("/media/l3.jpg"), img("/media/l4.jpg")],
-    layout: "two-by-two",
-  },
-  {
-    tag: "🍪 Nutrition on the Go",
-    title: "Snack Distribution",
-    desc: "Healthy snacks distributed to children — ensuring no child goes to school hungry.",
-    images: [img("/media/snack1.jpeg"), img("/media/snack2.jpeg"), img("/media/snack3.jpeg"), img("/media/snack4.jpeg"), img("/media/snack5.jpeg")],
-  },
-];
-
-// Team members
-export const team = [
-  { img: img("/about/team1.jpeg"), name: "Mrs. Anjana Vyas", role: "PRESIDENT" },
-  { img: img("/about/team2.jpeg"), name: "Mrs. Archana Parmar", role: "VICE PRESIDENT" },
-  { img: img("/about/team3.jpeg"), name: "Mrs. Deepali Gautam", role: "MANAGEMENT" },
-  { img: img("/about/team4.jpeg"), name: "Mrs. Sushma Ambokar", role: "MANAGEMENT" },
-  { img: img("/projects/new1.jpeg"), name: "Mamta Shah", role: "MANAGEMENT" },
 ];

@@ -1,5 +1,5 @@
 import PageHero from "../../components/PageHero";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const boxes = [
   { title: "Introduction", text: "Mann Care Foundation respects your privacy and is committed to protecting your personal information." },
@@ -11,9 +11,10 @@ const boxes = [
 ];
 
 export default function PrivacyPolicy() {
+  const hero = useSection("contact.privacyPolicy");
   return (
     <>
-      <PageHero desktop={img("/images/uiii.jpeg")} mobile={img("/contact/mobile-slide2.jpeg")} alt="Privacy Policy" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Privacy Policy" className="md:h-[85vh]" sectionKey="contact.privacyPolicy" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5">
         <div className="max-w-[850px] mx-auto">

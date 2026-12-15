@@ -4,19 +4,38 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server/index.js --serve-static",
+    "db:migrate": "node server/migrate.js",
+    "db:seed": "node scripts/db-seed.js",
+    "realtime:proof": "node scripts/realtime-proof.js",
+    "test:e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.12",
+    "@neon/config": "^1.14.22",
+    "@neon/env": "^2.1.25",
+    "@neon/realtime": "^0.2.3",
+    "@neon/realtime-react": "^0.2.0",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.3",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.0"
+    "react-router-dom": "^6.30.0",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "sharp": "^0.35.3",
+    "concurrently": "^10.1.0",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4.1.0",
     "vite": "^6.3.5"
   }

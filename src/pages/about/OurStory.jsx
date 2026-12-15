@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHero from "../../components/PageHero";
 import Reveal from "../../components/Reveal";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const values = [
   { icon: "🍲", title: "Nutrition", desc: "Ensuring no woman or child is deprived of nutritious food." },
@@ -11,9 +11,10 @@ const values = [
 ];
 
 export default function OurStory() {
+  const hero = useSection("about.story");
   return (
     <>
-      <PageHero desktop={img("/about/hero1.jpeg")} mobile={img("/about/mobile-slide1.jpeg")} alt="Our Story" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Our Story" className="md:h-[85vh]" sectionKey="about.story" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[850px] mx-auto">

@@ -2,3 +2,12 @@ node_modules
 dist
 .DS_Store
 dev-server.log
+.neon
+.env
+.env.*
+!.env.example
+.seed-state.json
+test-results
+playwright-report
+.env.local
+.env.example

@@ -23,6 +23,47 @@
   --shadow-pink-sm: 0 4px 16px rgba(233, 30, 140, 0.10);
   --shadow-pink-md: 0 8px 32px rgba(233, 30, 140, 0.15);
   --shadow-pink-lg: 0 20px 60px rgba(233, 30, 140, 0.20);
+
+  /* Admin Content Studio palette — warm, calm and separate from the public site. */
+  --color-admin-bg: #f5f2ee;
+  --color-admin-surface: #fffdfb;
+  --color-admin-ink: #231a1f;
+  --color-admin-muted: #7a6b72;
+  --color-admin-line: #e9e1dc;
+  --color-admin-side: #1d1419;
+  --color-admin-sand: #f0ebe5;
+}
+
+[data-section-key] {
+  scroll-margin-top: 88px;
+}
+
+/* Preview iframe should scroll like a website without showing desktop scrollbars. */
+.preview-shell {
+  scrollbar-width: none;
+}
+.preview-shell::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.preview-stage iframe {
+  scrollbar-width: none;
+}
+.preview-stage iframe::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.admin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.admin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
 }
 
 html {

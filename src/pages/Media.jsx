@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import Reveal from "../components/Reveal";
-import { gallerySections } from "../data/projects";
+import CloudImage from "../components/CloudImage";
+import { useSection } from "../content/ContentProvider";
 
 export default function Media() {
+  const gallery = useSection("media.gallery");
+  const gallerySections = Array.isArray(gallery?.sections) ? gallery.sections : [];
   const [lightbox, setLightbox] = useState(null);
 
   // Lightbox open ho to background scroll lock + Esc se close
@@ -20,10 +23,10 @@ export default function Media() {
     if (layout === "two-by-two") {
       return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
-          {images.map((src, index) => (
-            <Reveal key={src} delay={index * 60} className="lg:col-span-2">
-              <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(src)}>
-                <img src={src} alt={`${title} ${index + 1}`} loading="lazy" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
+          {images.map((item, index) => (
+            <Reveal key={item.id || index} delay={index * 60} className="lg:col-span-2">
+              <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(item.image)}>
+                <CloudImage asset={item.image} alt={item.alt || item.image?.alt || `${title} ${index + 1}`} sizes="(min-width: 1024px) 50vw, 100vw" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">{title}</figcaption>
               </figure>
             </Reveal>
@@ -34,19 +37,19 @@ export default function Media() {
 
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 md:gap-4 lg:gap-6">
-        {images.slice(0, 3).map((src, index) => (
-          <Reveal key={src} delay={index * 60} className="lg:col-span-2">
-            <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(src)}>
-              <img src={src} alt={`${title} ${index + 1}`} loading="lazy" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
+        {images.slice(0, 3).map((item, index) => (
+          <Reveal key={item.id || index} delay={index * 60} className="lg:col-span-2">
+            <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(item.image)}>
+              <CloudImage asset={item.image} alt={item.alt || item.image?.alt || `${title} ${index + 1}`} sizes="(min-width: 1024px) 33vw, 100vw" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">{title}</figcaption>
             </figure>
           </Reveal>
         ))}
 
-        {images.slice(3, 5).map((src, index) => (
-          <Reveal key={src} delay={(index + 3) * 60} className={index === 0 ? "lg:col-start-2 lg:col-span-2" : "lg:col-span-2"}>
-            <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(src)}>
-              <img src={src} alt={`${title} ${index + 4}`} loading="lazy" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
+        {images.slice(3, 5).map((item, index) => (
+          <Reveal key={item.id || index + 3} delay={(index + 3) * 60} className={index === 0 ? "lg:col-start-2 lg:col-span-2" : "lg:col-span-2"}>
+            <figure className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer h-full" onClick={() => setLightbox(item.image)}>
+              <CloudImage asset={item.image} alt={item.alt || item.image?.alt || `${title} ${index + 4}`} sizes="(min-width: 1024px) 33vw, 100vw" className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">{title}</figcaption>
             </figure>
           </Reveal>
@@ -57,10 +60,10 @@ export default function Media() {
 
   return (
     <>
-      <main className="py-10 md:py-16 px-4 sm:px-6 lg:px-8">
+      <main className="py-10 md:py-16 px-4 sm:px-6 lg:px-8" data-section-key="media.gallery">
         <div className="max-w-[1100px] mx-auto space-y-12 md:space-y-20">
           {gallerySections.map((sec) => (
-            <section key={sec.title}>
+            <section key={sec.id || sec.title}>
               <div className="text-center mb-7 md:mb-10">
                 <span className="inline-block max-w-full whitespace-normal text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-3 md:mb-4">
                   {sec.tag}
@@ -89,9 +92,10 @@ export default function Media() {
           >
             &times;
           </button>
-          <img
-            src={lightbox}
-            alt="Preview"
+          <CloudImage
+            asset={lightbox}
+            alt={lightbox?.alt || "Preview"}
+            sizes="90vw"
             className="max-h-[85vh] max-w-full rounded-xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />

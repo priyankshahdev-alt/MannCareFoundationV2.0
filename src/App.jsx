@@ -1,6 +1,12 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./layout/Layout";
 import ScrollToTop from "./components/ScrollToTop";
+import { LiveContentProvider } from "./content/ContentProvider";
+
+// Admin and preview code is split out so public visitors never download the CMS.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+const PreviewApp = lazy(() => import("./preview/PreviewApp"));
 
 import Home from "./pages/Home";
 import OurStory from "./pages/about/OurStory";
@@ -21,7 +27,35 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Layout />}>
+        {/* Admin panel: reached only by typing /admin — never linked from the public site. */}
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[#f3efea]" aria-busy="true" />}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
+
+        {/* Same-origin preview iframe target used by the admin panel. */}
+        <Route
+          path="/preview/*"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-off-white" aria-busy="true" />}>
+              <PreviewApp />
+            </Suspense>
+          }
+        />
+
+        {/* Public website: every image and editable caption comes from Neon + Cloudinary. */}
+        <Route
+          path="/"
+          element={
+            <LiveContentProvider>
+              <Layout />
+            </LiveContentProvider>
+          }
+        >
           <Route index element={<Home />} />
 
           <Route path="about/our-story" element={<OurStory />} />

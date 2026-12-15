@@ -1,5 +1,5 @@
 import PageHero from "../../components/PageHero";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const certs = [
   { icon: "📄", title: "PAN Certificate", href: "/pdf/pan-card.pdf" },
@@ -9,9 +9,10 @@ const certs = [
 ];
 
 export default function LegalCertificate() {
+  const hero = useSection("about.legal");
   return (
     <>
-      <PageHero desktop={img("/about/hero3.jpeg")} mobile={img("/about/mobile-slide3.jpeg")} alt="Legal Certificates" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Legal Certificates" className="md:h-[85vh]" sectionKey="about.legal" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5">
         <div className="max-w-[900px] mx-auto text-center">

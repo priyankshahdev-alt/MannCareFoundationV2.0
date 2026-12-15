@@ -3,86 +3,33 @@ import { Link } from "react-router-dom";
 import { homeProjects } from "../data/projects";
 import DonateSection from "../components/DonateSection";
 import Reveal from "../components/Reveal";
-import { img } from "../utils/images";
+import CloudImage from "../components/CloudImage";
+import { useSection } from "../content/ContentProvider";
+import { cloudinarySrcSet } from "../utils/cloudinary";
 
-// ---------- HERO SLIDER (6 slides, auto-rotate + dots + text CTA) ----------
-const SLIDES = [
-  {
-    desktop: img("/images/heroslide1.jpeg"),
-    mobile: img("/images/mobile-slide1.jpeg"),
-    heading: "Empowering Women & Children",
-    sub: "Transforming lives through nutrition, education, health, and hygiene across 7 states of India.",
-    cta: "Donate Now",
-    ctaLink: "#donate",
-    cta2: "Learn More",
-    cta2Link: "#about",
-  },
-  {
-    desktop: img("/images/21.jpeg"),
-    mobile: img("/images/mobile-slide2.jpeg"),
-    heading: "Nourishing Lives, Building Futures",
-    sub: "Project Poshan ensures every child and family gets access to nutritious food and dignity.",
-    cta: "Support Poshan",
-    ctaLink: "#donate",
-    cta2: "Our Projects",
-    cta2Link: "#projects",
-  },
-  {
-    desktop: img("/images/ne.jpeg"),
-    mobile: img("/images/mobile-slide3.jpeg"),
-    heading: "Education Changes Everything",
-    sub: "Project Gyaan brings quality education and learning resources to underprivileged children.",
-    cta: "Support Education",
-    ctaLink: "#donate",
-    cta2: "Learn More",
-    cta2Link: "#about",
-  },
-  {
-    desktop: img("/images/oop.jpeg"),
-    mobile: img("/images/mobile-slide4.jpeg"),
-    heading: "Healthcare For All",
-    sub: "Project Swasth provides medical aid, health camps, and hygiene awareness to communities in need.",
-    cta: "Donate Now",
-    ctaLink: "#donate",
-    cta2: "Our Activities",
-    cta2Link: "#activities",
-  },
-  {
-    desktop: img("/images/heroslide5.jpeg"),
-    mobile: img("/images/mobile-slide5.jpeg"),
-    heading: "Women Empowerment In Action",
-    sub: "Project Sakhi supports women with skills, resources, and confidence to lead independent lives.",
-    cta: "Join Us",
-    ctaLink: "#get-involved",
-    cta2: "Learn More",
-    cta2Link: "#about",
-  },
-  {
-    desktop: img("/images/heroslide6.jpeg"),
-    mobile: img("/images/mobile-slide6.jpeg"),
-    heading: "Together We Can Make A Difference",
-    sub: "Every hand that joins our mission helps build a stronger, healthier, and more empowered India.",
-    cta: "Get Involved",
-    ctaLink: "#get-involved",
-    cta2: "Donate Now",
-    cta2Link: "#donate",
-  },
-];
-
+// ---------- HERO SLIDER (slides come live from Neon via the home.hero section) ----------
 function HeroSlider() {
-  const [active, setActive] = useState(0);
+  const hero = useSection("home.hero");
+  const slides = Array.isArray(hero?.slides) ? hero.slides : [];
+  const count = slides.length;
+  const [activeState, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const active = count ? activeState % count : 0;
 
   useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % SLIDES.length), 4500);
+    if (!count) return undefined;
+    if (paused) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setInterval(() => setActive((a) => (a + 1) % count), 4500);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, count]);
+
+  if (!count) return null;
 
   return (
     <section
       className="relative w-full overflow-hidden"
+      data-section-key="home.hero"
       onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
       aria-live="polite"
@@ -91,9 +38,9 @@ function HeroSlider() {
     >
       {/* Slides: every image keeps its own 9:16 / 16:9 ratio, so nothing is cropped */}
       <div className="relative w-full aspect-[9/16] md:aspect-video md:max-h-[90vh] max-md:max-h-[calc(100svh-76px)]">
-        {SLIDES.map((s, i) => (
+        {slides.map((s, i) => (
           <picture
-            key={i}
+            key={s.id || i}
             aria-hidden={i !== active}
             className={`absolute inset-0 block w-full transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
               i === active
@@ -101,11 +48,14 @@ function HeroSlider() {
                 : "z-[1] opacity-0 translate-x-[4%] pointer-events-none"
             }`}
           >
-            <source media="(max-width: 767px)" srcSet={s.mobile} />
-            <img
-              src={s.desktop}
-              alt={s.heading}
+            {s.mobile?.url && (
+              <source media="(max-width: 767px)" srcSet={cloudinarySrcSet(s.mobile) || s.mobile.url} sizes="100vw" />
+            )}
+            <CloudImage
+              asset={s.desktop || s.mobile}
+              alt={s.heading || ""}
               loading={i === 0 ? "eager" : "lazy"}
+              sizes="100vw"
               className="h-full w-full object-cover"
             />
           </picture>
@@ -114,9 +64,9 @@ function HeroSlider() {
 
       {/* Dots */}
       <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 flex gap-3 sm:gap-2 z-10">
-        {SLIDES.map((_, i) => (
+        {slides.map((s, i) => (
           <button
-            key={i}
+            key={s.id || i}
             aria-label={`Slide ${i + 1}`}
             aria-current={i === active}
             onClick={() => setActive(i)}
@@ -145,32 +95,6 @@ function SectionHead({ tag, children, sub }) {
   );
 }
 
-// ---------- ACTIVITIES marquee data ----------
-const activities = [
-  [img("/media/l1.jpg"), "Litchi Distribution"],
-  [img("/media/w1.jpg"), "Watermelon Distribution"],
-  [img("/media/b1.JPG"), "Buttermilk Distribution"],
-  [img("/media/snack1.jpeg"), "Snack Distribution"],
-  [img("/media/l2.jpg"), "Litchi Distribution"],
-  [img("/media/w2.jpg"), "Watermelon Distribution"],
-  [img("/media/b2.JPG"), "Buttermilk Distribution"],
-  [img("/media/snack2.jpeg"), "Snack Distribution"],
-  [img("/media/l3.jpg"), "Litchi Distribution"],
-  [img("/media/w3.jpg"), "Watermelon Distribution"],
-  [img("/media/b3.JPG"), "Buttermilk Distribution"],
-  [img("/media/snack3.jpeg"), "Snack Distribution"],
-  [img("/media/l4.jpg"), "Litchi Distribution"],
-  [img("/media/w4.jpg"), "Watermelon Distribution"],
-  [img("/media/b4.JPG"), "Buttermilk Distribution"],
-  [img("/media/snack4.jpeg"), "Snack Distribution"],
-  [img("/media/w5.jpg"), "Watermelon Distribution"],
-  [img("/media/b5.JPG"), "Buttermilk Distribution"],
-  [img("/media/b6.JPG"), "Buttermilk Distribution"],
-  [img("/media/snack5.jpeg"), "Snack Distribution"],
-];
-
-const partnerLogos = ["11", "12", "13", "14", "15", "16", "17", "18"];
-
 const causes = [
   ["fa-book", "Education"],
   ["fa-apple-alt", "Nutrition"],
@@ -180,12 +104,19 @@ const causes = [
 ];
 
 export default function Home() {
+  const intro = useSection("home.intro");
+  const about = useSection("home.about");
+  const activitiesContent = useSection("home.activities");
+  const partnerContent = useSection("home.partners");
+  const activityItems = Array.isArray(activitiesContent?.items) ? activitiesContent.items : [];
+  const partnerItems = Array.isArray(partnerContent?.items) ? partnerContent.items : [];
+
   return (
     <>
       <HeroSlider />
 
       {/* ===== HERO ===== */}
-      <section className="pt-8 pb-12 px-4 sm:px-5 md:pt-4 md:pb-10 lg:pt-6 lg:pb-16" id="home">
+      <section className="pt-8 pb-12 px-4 sm:px-5 md:pt-4 md:pb-10 lg:pt-6 lg:pb-16" id="home" data-section-key="home.intro">
         <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="relative z-10">
             <h1 className="font-display text-[32px] sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] md:leading-tight mb-5 md:mb-6 relative z-10">
@@ -224,11 +155,10 @@ export default function Home() {
             </div>
           </div>
           <div>
-            <img
-              src={img("/images/h1.png")}
-              alt="NGO Support"
-              loading="lazy"
-              decoding="async"
+            <CloudImage
+              asset={intro?.image}
+              alt={intro?.image?.alt || "NGO Support"}
+              sizes="(min-width: 1024px) 560px, 100vw"
               className="w-full max-h-[400px] max-md:max-h-none rounded-[24px] md:rounded-[32px] shadow-pink-lg object-cover"
             />
           </div>
@@ -236,7 +166,7 @@ export default function Home() {
       </section>
 
       {/* ===== ABOUT ===== */}
-      <section className="py-10 md:py-12 px-4 sm:px-5 bg-pink-pale/60" id="about">
+      <section className="py-10 md:py-12 px-4 sm:px-5 bg-pink-pale/60" id="about" data-section-key="home.about">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-8 md:mb-12 flex flex-col items-start gap-3 md:flex-row md:items-center md:flex-wrap">
             <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5">
@@ -248,11 +178,10 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <Reveal>
               <div className="relative">
-                <img
-                  src={img("/images/about-us.jpeg")}
-                  alt="MANN CARE FOUNDATION"
-                  loading="lazy"
-                  decoding="async"
+                <CloudImage
+                  asset={about?.image}
+                  alt={about?.image?.alt || "MANN CARE FOUNDATION"}
+                  sizes="(min-width: 1024px) 560px, 100vw"
                   className="w-full max-h-[380px] max-md:max-h-none rounded-[24px] md:rounded-[32px] shadow-pink-lg object-cover"
                 />
                 <div className="absolute -bottom-5 left-6 bg-white rounded-2xl shadow-pink-md px-5 py-3 flex items-center gap-3 max-md:static max-md:mt-4 max-md:w-fit">
@@ -368,28 +297,30 @@ export default function Home() {
       </section>
 
       {/* ===== OUR ACTIVITIES (marquee) ===== */}
-      <section className="py-14 md:py-20 overflow-hidden bg-pink-pale/60" id="activities">
-        <SectionHead>
-          Our <span className="gradient-text">Activities</span>
-        </SectionHead>
-        <div className="relative">
-          <div className="marquee-track flex gap-4 md:gap-6 w-max">
-            {[...activities, ...activities].map(([src, caption], i) => (
-              <figure key={i} className="w-56 md:w-64 shrink-0">
-                <img
-                  src={src}
-                  alt={caption}
-                  loading="lazy"
-                  className="h-64 md:h-72 w-full object-cover rounded-2xl shadow-pink-sm"
-                />
-                <figcaption className="text-center text-[13px] md:text-sm font-medium text-ink-soft mt-2">
-                  {caption}
-                </figcaption>
-              </figure>
-            ))}
+      {activityItems.length > 0 && (
+        <section className="py-14 md:py-20 overflow-hidden bg-pink-pale/60" id="activities" data-section-key="home.activities">
+          <SectionHead>
+            Our <span className="gradient-text">Activities</span>
+          </SectionHead>
+          <div className="relative">
+            <div className="marquee-track flex gap-4 md:gap-6 w-max">
+              {[...activityItems, ...activityItems].map((item, i) => (
+                <figure key={`${item.id}-${i}`} className="w-56 md:w-64 shrink-0">
+                  <CloudImage
+                    asset={item.image}
+                    alt={item.caption || item.image?.alt || "Activity photo"}
+                    sizes="256px"
+                    className="h-64 md:h-72 w-full object-cover rounded-2xl shadow-pink-sm"
+                  />
+                  <figcaption className="text-center text-[13px] md:text-sm font-medium text-ink-soft mt-2">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ===== GET INVOLVED ===== */}
       <section className="py-12 md:py-10 px-4 sm:px-5" id="get-involved">
@@ -470,36 +401,37 @@ export default function Home() {
       <DonateSection />
 
       {/* ===== PARTNERS ===== */}
-      <section className="py-12 md:py-16 overflow-hidden">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-5">
-          <SectionHead>
-            Our <span className="gradient-text">Partners</span>
-          </SectionHead>
-        </div>
-        <div className="relative overflow-hidden">
-          <div className="marquee-loop flex w-max">
-            {[0, 1].map((set) => (
-              <div
-                key={set}
-                className="flex shrink-0 items-center gap-10 pr-10 md:gap-20 md:pr-20"
-              >
-                {partnerLogos.map((n) => (
-                  <img
-                    key={`${set}-${n}`}
-                    src={img(`/images/${n}.png`)}
-                    alt="Partner logo"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-14 w-auto max-w-[180px] object-contain mix-blend-multiply sm:h-16 sm:max-w-[220px] md:h-20 md:max-w-[260px]"
-                  />
-                ))}
-              </div>
-            ))}
+      {partnerItems.length > 0 && (
+        <section className="py-12 md:py-16 overflow-hidden" id="partners" data-section-key="home.partners">
+          <div className="max-w-[1100px] mx-auto px-4 sm:px-5">
+            <SectionHead>
+              Our <span className="gradient-text">Partners</span>
+            </SectionHead>
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-off-white to-transparent md:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-off-white to-transparent md:w-16" />
-        </div>
-      </section>
+          <div className="relative overflow-hidden">
+            <div className="marquee-loop flex w-max">
+              {[0, 1].map((set) => (
+                <div
+                  key={set}
+                  className="flex shrink-0 items-center gap-10 pr-10 md:gap-20 md:pr-20"
+                >
+                  {partnerItems.map((item) => (
+                    <CloudImage
+                      key={`${set}-${item.id}`}
+                      asset={item.image}
+                      alt={item.name || item.image?.alt || "Partner logo"}
+                      sizes="220px"
+                      className="h-14 w-auto max-w-[180px] object-contain mix-blend-multiply sm:h-16 sm:max-w-[220px] md:h-20 md:max-w-[260px]"
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-off-white to-transparent md:w-16" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-off-white to-transparent md:w-16" />
+          </div>
+        </section>
+      )}
 
       {/* ===== CONTACT ===== */}
       <section className="py-14 md:py-20 px-4 sm:px-5 bg-pink-pale/60" id="contact">

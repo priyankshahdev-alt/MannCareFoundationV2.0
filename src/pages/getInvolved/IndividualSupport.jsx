@@ -2,7 +2,7 @@ import { useState } from "react";
 import PageHero from "../../components/PageHero";
 import Reveal from "../../components/Reveal";
 import DonateSection from "../../components/DonateSection";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const areas = [
   { icon: "👶", title: "Child Education", desc: "Support school fees, kits, books & learning resources." },
@@ -22,12 +22,13 @@ const steps = [
 ];
 
 export default function IndividualSupport() {
+  const hero = useSection("getInvolved.individualSupport");
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggle = (i) => setOpenIndex(openIndex === i ? null : i);
   return (
     <>
-      <PageHero desktop={img("/get-involved/hero1.jpeg")} mobile={img("/get-involved/mobile-slide1.jpeg")} alt="Individual Support" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Individual Support" className="md:h-[85vh]" sectionKey="getInvolved.individualSupport" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[850px] mx-auto">

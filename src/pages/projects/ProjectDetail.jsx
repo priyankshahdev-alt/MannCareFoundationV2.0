@@ -3,6 +3,8 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { projects } from "../../data/projects";
 import PageHero from "../../components/PageHero";
 import Reveal from "../../components/Reveal";
+import CloudImage from "../../components/CloudImage";
+import { useSection } from "../../content/ContentProvider";
 
 // ============ EK COMPONENT, SAB 6 PROJECT PAGES ============
 // URL: /projects/poshan, /projects/gyaan, etc.
@@ -21,7 +23,11 @@ function Head({ tag, title }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const p = projects.find((x) => x.slug === slug?.toLowerCase());
+  const normalizedSlug = slug?.toLowerCase();
+  const p = projects.find((x) => x.slug === normalizedSlug);
+  const live = useSection(`projects.${normalizedSlug || "unknown"}`);
+  const gallery = Array.isArray(live?.gallery) ? live.gallery : [];
+  const sectionKey = p ? `projects.${p.slug}` : undefined;
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
@@ -38,7 +44,13 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <PageHero desktop={p.heroImg} mobile={p.heroImgMobile} alt={p.name} className="md:h-[85vh]" />
+      <PageHero
+        desktop={live?.desktop}
+        mobile={live?.mobile}
+        alt={p.name}
+        className="md:h-[85vh]"
+        sectionKey={gallery.length ? undefined : sectionKey}
+      />
 
       {/* HERO */}
       <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
@@ -65,8 +77,8 @@ export default function ProjectDetail() {
       </section>
 
       {/* GALLERY */}
-      {p.gallery && p.gallery.length > 0 && (
-        <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60">
+      {gallery.length > 0 && (
+        <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60" id="project-gallery" data-section-key={sectionKey}>
           <div className="max-w-[1100px] mx-auto">
             <div className="text-center mb-7 md:mb-10">
               <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-3 md:mb-4">
@@ -76,16 +88,16 @@ export default function ProjectDetail() {
               <div className="h-1 w-16 bg-pink-brand rounded-full mx-auto mt-5"></div>
             </div>
             <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5 ${p.galleryCols === 2 ? "" : "md:grid-cols-3"}`}>
-              {p.gallery.map((src, i) => (
-                <Reveal key={src} delay={i * 60}>
+              {gallery.map((item, i) => (
+                <Reveal key={item.id || i} delay={i * 60}>
                   <figure
                     className="group relative overflow-hidden rounded-2xl shadow-pink-sm cursor-pointer"
-                    onClick={() => setLightbox(src)}
+                    onClick={() => setLightbox(item.image)}
                   >
-                    <img
-                      src={src}
-                      alt={`${p.name} gallery ${i + 1}`}
-                      loading="lazy"
+                    <CloudImage
+                      asset={item.image}
+                      alt={item.alt || item.image?.alt || `${p.name} gallery ${i + 1}`}
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="aspect-[4/3] h-auto w-full object-cover group-hover:scale-105 transition-transform duration-500 md:aspect-auto md:h-80"
                     />
                     <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
@@ -213,9 +225,10 @@ export default function ProjectDetail() {
           >
             &times;
           </button>
-          <img
-            src={lightbox}
-            alt="Preview"
+          <CloudImage
+            asset={lightbox}
+            alt={lightbox?.alt || "Preview"}
+            sizes="90vw"
             className="max-h-[85vh] max-w-full rounded-xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />

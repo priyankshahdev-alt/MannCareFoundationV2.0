@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import PageHero from "../../components/PageHero";
 import Reveal from "../../components/Reveal";
 import DonateSection from "../../components/DonateSection";
-import { img } from "../../utils/images";
+import { useSection } from "../../content/ContentProvider";
 
 const areas = [
   { icon: "📚", title: "Education CSR", desc: "School kits, digital learning, scholarships, and skill development." },
@@ -23,11 +23,12 @@ const benefits = [
 ];
 
 export default function CorporatePartnership() {
+  const hero = useSection("getInvolved.corporatePartnership");
   const [openIndex, setOpenIndex] = useState(null);
   const toggle = (i) => setOpenIndex(openIndex === i ? null : i);
   return (
     <>
-      <PageHero desktop={img("/projects/eee.jpeg")} mobile={img("/get-involved/mobile-slide2.jpeg")} alt="Corporate Partnership" className="md:h-[85vh]" />
+      <PageHero desktop={hero?.desktop} mobile={hero?.mobile} alt="Corporate Partnership" className="md:h-[85vh]" sectionKey="getInvolved.corporatePartnership" />
 
       <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[850px] mx-auto">

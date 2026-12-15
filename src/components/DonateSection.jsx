@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { img } from "../utils/images";
 import QrZoom from "./QrZoom";
+import { useSection } from "../content/ContentProvider";
 
 // ============ DONATE SECTION + RAZORPAY ============
 // Original razorpay.js se convert kiya gaya.
@@ -59,6 +59,7 @@ const inputCls =
 
 export default function DonateSection() {
   const navigate = useNavigate();
+  const brand = useSection("global.brand");
   const [selected, setSelected] = useState("1000");
   const [custom, setCustom] = useState("");
   const [project, setProject] = useState("");
@@ -94,7 +95,7 @@ export default function DonateSection() {
         currency: "INR",
         name: "MANN CARE FOUNDATION",
         description: `Donation${project ? " for " + project : ""}`,
-        image: img("/logo.png"),
+        image: brand?.logo?.url || "",
         handler: (response) => {
           const params = new URLSearchParams({
             amount: String(amount),
@@ -272,12 +273,14 @@ export default function DonateSection() {
               </div>
             ))}
             <div className="col-span-1 md:col-span-1 flex items-center justify-center">
-              <QrZoom
-                src={img("/gpay-qr.jpeg")}
-                alt="GPay QR code"
-                caption="Scan & pay via GPay"
-                className="h-40 w-40 p-2 md:h-48 md:w-48"
-              />
+              {brand?.gpayQr?.url && (
+                <QrZoom
+                  src={brand.gpayQr.url}
+                  alt={brand.gpayQr.alt || "GPay QR code"}
+                  caption="Scan & pay via GPay"
+                  className="h-40 w-40 p-2 md:h-48 md:w-48"
+                />
+              )}
             </div>
           </div>
         </div>
